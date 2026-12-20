@@ -1,0 +1,47 @@
+# API schemas for todo.model.ts. Keep the two in step.
+components:
+  schemas:
+    Todo:
+      type: object
+      required: [_id, title, completed, __v]
+      properties:
+        _id:
+          type: string
+          pattern: "^[0-9a-fA-F]{24}$"
+          example: 64b7f0c2a1b2c3d4e5f60718
+        title:
+          type: string
+          example: Buy milk
+        completed:
+          type: boolean
+          example: false
+        __v:
+          type: integer
+          description: Mongoose document version
+          example: 0
+
+    CreateTodo:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          description: Surrounding whitespace is trimmed; it can't be blank.
+          example: Buy milk
+        completed:
+          type: boolean
+          default: false
+
+    UpdateTodo:
+      type: object
+      description: Send only the fields to change.
+      properties:
+        title:
+          type: string
+          minLength: 1
+          description: Surrounding whitespace is trimmed; it can't be blank.
+          example: Buy oat milk
+        completed:
+          type: boolean
+          example: true

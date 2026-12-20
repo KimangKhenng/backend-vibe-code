@@ -1,10 +1,10 @@
 import express from "express";
-import { todosRouter } from "./routes/todos.js";
+import { setupSwagger } from "./config/swagger.js";
+import { healthRouter } from "./modules/health/health.routes.js";
+import { todosRouter } from "./modules/todos/todo.routes.js";
 
 export const app = express();
 
+app.use("/health", healthRouter);
 app.use("/todos", express.json(), todosRouter);
-
-app.get("/health", (_req, res) => {
-  res.status(200).json({ status: "ok" });
-});
+setupSwagger(app);
