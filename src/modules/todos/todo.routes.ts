@@ -1,6 +1,6 @@
 import { Router, type ErrorRequestHandler, type Response } from "express";
 import mongoose from "mongoose";
-import { Todo } from "../models/todo.js";
+import { Todo } from "./todo.model.js";
 
 export const todosRouter = Router();
 
