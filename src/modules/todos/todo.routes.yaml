@@ -1,0 +1,116 @@
+tags:
+  - name: Todos
+    description: Create, read, update and delete todos
+
+paths:
+  /todos:
+    get:
+      tags: [Todos]
+      summary: List todos
+      operationId: listTodos
+      responses:
+        "200":
+          description: All todos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Todo"
+    post:
+      tags: [Todos]
+      summary: Create a todo
+      operationId: createTodo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTodo"
+      responses:
+        "201":
+          description: The created todo
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+        "400":
+          $ref: "#/components/responses/InvalidTodoInput"
+
+  /todos/{id}:
+    parameters:
+      - $ref: "#/components/parameters/TodoId"
+    get:
+      tags: [Todos]
+      summary: Get a todo
+      operationId: getTodo
+      responses:
+        "200":
+          description: The todo
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+        "400":
+          $ref: "#/components/responses/InvalidTodoInput"
+        "404":
+          $ref: "#/components/responses/TodoNotFound"
+    patch:
+      tags: [Todos]
+      summary: Update a todo
+      operationId: updateTodo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTodo"
+      responses:
+        "200":
+          description: The updated todo
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+        "400":
+          $ref: "#/components/responses/InvalidTodoInput"
+        "404":
+          $ref: "#/components/responses/TodoNotFound"
+    delete:
+      tags: [Todos]
+      summary: Delete a todo
+      operationId: deleteTodo
+      responses:
+        "204":
+          description: Deleted
+        "400":
+          $ref: "#/components/responses/InvalidTodoInput"
+        "404":
+          $ref: "#/components/responses/TodoNotFound"
+
+components:
+  parameters:
+    TodoId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: "^[0-9a-fA-F]{24}$"
+      example: 64b7f0c2a1b2c3d4e5f60718
+
+  responses:
+    InvalidTodoInput:
+      description: >-
+        Invalid field or malformed id. A body that isn't valid JSON also gets a
+        400, but as an HTML error page.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    TodoNotFound:
+      description: No todo has this id
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
